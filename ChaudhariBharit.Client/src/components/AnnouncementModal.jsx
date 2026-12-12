@@ -3,8 +3,12 @@ import { useLanguage } from '../data/LanguageContext';
 import './AnnouncementModal.css';
 
 export const AnnouncementModal = () => {
-  const [isOpen, setIsOpen] = useState(true);
+  const [isOpen, setIsOpen] = useState(false);
   const { isMarathi } = useLanguage();
+
+  useEffect(() => {
+    setIsOpen(true);
+  }, []);
 
   useEffect(() => {
     // Lock body scroll when modal is open
@@ -67,8 +71,12 @@ export const AnnouncementModal = () => {
         {/* Poster Image */}
         <div className="announcement-poster-wrapper">
           <img
-            src="/images/coming-soon-poster.jpg"
-            alt={isMarathi ? 'चौधरी भरीत सेंटर - स्टार्टर्स मध्ये लवकरच एक नवीन डिश येत आहे - Coming Soon' : 'Chaudhari Bharit Center - Coming Soon'}
+            src="/images/coming-soon-poster.webp"
+            alt={isMarathi ? 'चौधरी भरीत सेंटर, किनगाव - स्टार्टर्स मध्ये लवकरच एक नवीन डिश येत आहे' : 'Chaudhari Bharit Center Kingaon - Upcoming dish announcement poster'}
+            width={819}
+            height={1024}
+            loading="lazy"
+            decoding="async"
             className="announcement-poster-img"
           />
         </div>

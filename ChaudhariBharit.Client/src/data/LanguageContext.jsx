@@ -1,25 +1,30 @@
 import React, { createContext, useContext, useState, useEffect, useMemo, useCallback } from 'react';
 import { translations, defaultLanguage, supportedLanguages } from './translations';
+import { ROUTES, normalizePath } from './siteConfig';
 
 const STORAGE_KEY = 'chaudhari_bharit_lang';
 
 const LanguageContext = createContext(null);
 
-export const LanguageProvider = ({ children }) => {
-  // 1. Initialize language: Check localStorage first; if not found or invalid, default to Marathi ('mr')
-  const [language, setLanguageState] = useState(() => {
+export const LanguageProvider = ({ initialLanguage, currentPath = '/', children }) => {
+  // 1. Initialize language consistently across SSR and initial hydration pass
+  const [language, setLanguageState] = useState(
+    initialLanguage === 'en' || initialLanguage === 'mr' ? initialLanguage : defaultLanguage
+  );
+
+  // Sync saved preference from localStorage on client mount to prevent SSR/CSR hydration mismatch
+  useEffect(() => {
     try {
       if (typeof window !== 'undefined' && window.localStorage) {
         const saved = window.localStorage.getItem(STORAGE_KEY);
         if (saved && (saved === 'mr' || saved === 'en')) {
-          return saved;
+          setLanguageState(saved);
         }
       }
     } catch (e) {
       console.warn('LocalStorage not accessible for language retrieval:', e);
     }
-    return defaultLanguage; // 'mr' (मराठी)
-  });
+  }, []);
 
   // 2. Set language and persist in localStorage
   const setLanguage = useCallback((lang) => {
@@ -40,46 +45,42 @@ export const LanguageProvider = ({ children }) => {
     setLanguage(language === 'mr' ? 'en' : 'mr');
   }, [language, setLanguage]);
 
-  // 4. Update html lang attribute, title and meta description dynamically
+  // 4. Update html lang attribute, route title, canonical and meta description dynamically
   useEffect(() => {
-    if (typeof document !== 'undefined') {
-      document.documentElement.lang = language;
-      const metaDesc = document.querySelector('meta[name="description"]');
-      const metaTitle = document.querySelector('meta[name="title"]');
-      const ogTitle = document.querySelector('meta[property="og:title"]');
-      const ogDesc = document.querySelector('meta[property="og:description"]');
-      const twitterTitle = document.querySelector('meta[name="twitter:title"]');
-      const twitterDesc = document.querySelector('meta[name="twitter:description"]');
+    if (typeof document === 'undefined') return;
 
-      if (language === 'en') {
-        const enTitle = 'Chaudhari Bharit Center | Authentic Homemade Taste';
-        const enDesc = 'Visit Chaudhari Bharit Center in Kingaon for authentic Khandeshi Bharit, Bhakri, Puri and traditional homemade food. Takeaway available.';
-        document.title = enTitle;
-        if (metaTitle) metaTitle.setAttribute('content', enTitle);
-        if (ogTitle) ogTitle.setAttribute('content', enTitle);
-        if (twitterTitle) twitterTitle.setAttribute('content', enTitle);
-        if (metaDesc) metaDesc.setAttribute('content', enDesc);
-        if (ogDesc) ogDesc.setAttribute('content', enDesc);
-        if (twitterDesc) twitterDesc.setAttribute('content', enDesc);
-      } else {
-        const mrTitle = 'Chaudhari Bharit Center | अस्सल घरगुती चव';
-        const mrDesc = 'चौधरी भरीत सेंटर, किनगाव येथे अस्सल खान्देशी भरीत, भाकरी, पुरी आणि पारंपरिक पदार्थांचा आनंद घ्या. पार्सल सुविधा उपलब्ध.';
-        document.title = mrTitle;
-        if (metaTitle) metaTitle.setAttribute('content', mrTitle);
-        if (ogTitle) ogTitle.setAttribute('content', mrTitle);
-        if (twitterTitle) twitterTitle.setAttribute('content', mrTitle);
-        if (metaDesc) metaDesc.setAttribute('content', mrDesc);
-        if (ogDesc) ogDesc.setAttribute('content', mrDesc);
-        if (twitterDesc) twitterDesc.setAttribute('content', mrDesc);
-      }
-    }
-  }, [language]);
+    const route = ROUTES[normalizePath(currentPath)] || ROUTES['/'];
+    const langKey = language === 'en' ? 'en' : 'mr';
+    const nextTitle = route.title[langKey];
+    const nextDesc = route.description[langKey];
+
+    document.documentElement.lang = langKey;
+    document.title = nextTitle;
+
+    const metaDesc = document.querySelector('meta[name="description"]');
+    const metaTitle = document.querySelector('meta[name="title"]');
+    const ogTitle = document.querySelector('meta[property="og:title"]');
+    const ogDesc = document.querySelector('meta[property="og:description"]');
+    const ogUrl = document.querySelector('meta[property="og:url"]');
+    const twitterTitle = document.querySelector('meta[name="twitter:title"]');
+    const twitterDesc = document.querySelector('meta[name="twitter:description"]');
+    const canonicalEl = document.querySelector('link[rel="canonical"]');
+
+    if (metaTitle) metaTitle.setAttribute('content', nextTitle);
+    if (ogTitle) ogTitle.setAttribute('content', nextTitle);
+    if (twitterTitle) twitterTitle.setAttribute('content', nextTitle);
+    if (metaDesc) metaDesc.setAttribute('content', nextDesc);
+    if (ogDesc) ogDesc.setAttribute('content', nextDesc);
+    if (twitterDesc) twitterDesc.setAttribute('content', nextDesc);
+    if (ogUrl) ogUrl.setAttribute('content', route.canonical);
+    if (canonicalEl) canonicalEl.setAttribute('href', route.canonical);
+  }, [language, currentPath]);
 
   // 5. Translation accessor with fallback mechanism
   const t = useMemo(() => {
     return (keyPath, fallback = '') => {
       if (!keyPath || typeof keyPath !== 'string') return '';
-      
+
       const keys = keyPath.split('.');
       let current = translations[language];
 
@@ -87,38 +88,32 @@ export const LanguageProvider = ({ children }) => {
         if (current && typeof current === 'object' && key in current) {
           current = current[key];
         } else {
-          // If translation key is missing in active language, fallback to default (Marathi)
           let fb = translations[defaultLanguage];
           for (const k of keys) {
             if (fb && typeof fb === 'object' && k in fb) {
               fb = fb[k];
             } else {
-              return fallback || keyPath;
+              fb = null;
+              break;
             }
           }
-          return fb || fallback || keyPath;
+          return fb !== null && fb !== undefined ? fb : fallback || keyPath;
         }
       }
 
-      if (Array.isArray(current) || typeof current === 'string' || typeof current === 'number') {
-        return current;
-      }
-      return fallback || keyPath;
+      return current !== null && current !== undefined ? current : fallback || keyPath;
     };
   }, [language]);
 
-  const value = useMemo(
-    () => ({
-      language,
-      setLanguage,
-      toggleLanguage,
-      isMarathi: language === 'mr',
-      isEnglish: language === 'en',
-      supportedLanguages,
-      t
-    }),
-    [language, setLanguage, toggleLanguage, t]
-  );
+  const value = {
+    language,
+    setLanguage,
+    toggleLanguage,
+    t,
+    supportedLanguages,
+    isMarathi: language === 'mr',
+    isEnglish: language === 'en'
+  };
 
   return (
     <LanguageContext.Provider value={value}>
@@ -134,3 +129,5 @@ export const useLanguage = () => {
   }
   return context;
 };
+
+export default LanguageContext;

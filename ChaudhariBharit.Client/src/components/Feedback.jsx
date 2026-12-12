@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useMemo, useRef } from 'react';
 import { useLanguage } from '../data/LanguageContext';
+import { useRouter } from '../data/RouterContext';
 import { GOOGLE_FORM_FEEDBACK_URL, GOOGLE_SHEET_REVIEWS_CSV_URL } from '../config/feedbackConfig';
 import './Feedback.css';
 
@@ -64,6 +65,7 @@ const parseCSV = (text) => {
  */
 export const Feedback = () => {
   const { t, isMarathi } = useLanguage();
+  const { navigate } = useRouter();
   const [reviews, setReviews] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
   const [hasError, setHasError] = useState(false);
@@ -77,7 +79,7 @@ export const Feedback = () => {
     {
       id: 'cv1',
       videoSrc: '/videos/customer-feedback-video-1.mp4',
-      poster: '/images/poster-customer-feedback-1.jpg',
+      poster: '/images/poster-customer-feedback-1.webp',
       badge: t('feedback.videoBadge1'),
       duration: '0:17',
       tag: t('feedback.video1Tag'),
@@ -87,7 +89,7 @@ export const Feedback = () => {
     {
       id: 'cv2',
       videoSrc: '/videos/customer-feedback-video-2.mp4',
-      poster: '/images/poster-customer-feedback-2.jpg',
+      poster: '/images/poster-customer-feedback-2.webp',
       badge: t('feedback.videoBadge2'),
       duration: '0:23',
       tag: t('feedback.video2Tag'),
@@ -244,7 +246,7 @@ export const Feedback = () => {
             </svg>
             {t('feedback.badge')}
           </span>
-          <h2 className="feedback-heading">{t('feedback.heading')}</h2>
+          <h2 id="feedback-heading" className="feedback-heading">{t('feedback.heading')}</h2>
           <p className="feedback-marathi-subheading">{t('feedback.marathiSubheading')}</p>
         </div>
 
@@ -344,6 +346,18 @@ export const Feedback = () => {
                   <polyline points="7 7 17 7 17 17" />
                 </svg>
               </a>
+              <p style={{ marginTop: '10px', marginBottom: 0, fontSize: '0.8rem', textAlign: 'center', opacity: 0.9 }}>
+                <a
+                  href="/privacy-policy"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    navigate('/privacy-policy');
+                  }}
+                  style={{ color: '#FFF8EC', textDecoration: 'underline' }}
+                >
+                  {isMarathi ? 'ग्राहक अभिप्राय आणि गोपनीयता धोरण पहा' : 'View Customer Feedback & Privacy Policy'}
+                </a>
+              </p>
             </div>
           </div>
 
@@ -380,7 +394,11 @@ export const Feedback = () => {
                 >
                   <img
                     src={video.poster}
-                    alt={video.quote}
+                    alt={`${video.tag} - ${isMarathi ? 'चौधरी भरीत सेंटर ग्राहकाचा अभिप्राय' : 'Customer review video at Chaudhari Bharit Center Kingaon'}`}
+                    width={406}
+                    height={720}
+                    loading="lazy"
+                    decoding="async"
                     className="customer-video-poster"
                   />
                   <div className="customer-video-overlay-gradient"></div>

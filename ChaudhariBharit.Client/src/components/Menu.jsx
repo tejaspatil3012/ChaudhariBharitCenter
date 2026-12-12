@@ -36,10 +36,13 @@ const MenuCard = ({ item, language, isMarathi, failedImages, handleImageError })
         {hasImage ? (
           <img
             src={item.image}
-            alt={itemName}
+            alt={`${itemName}${itemDesc ? ` - ${itemDesc}` : ''} (${isMarathi ? 'चौधरी भरीत सेंटर, किनगाव' : 'Chaudhari Bharit Center, Kingaon'})`}
+            width={item.width || 800}
+            height={item.height || 600}
             className="menu-card-img"
             onError={() => handleImageError(item.id)}
             loading="lazy"
+            decoding="async"
           />
         ) : (
           <div className="menu-img-placeholder">
@@ -141,7 +144,7 @@ export const Menu = () => {
           <span className="section-badge">
             {t('menu.badge')}
           </span>
-          <h2 className="section-title">
+          <h2 id="menu-heading" className="section-title">
             {t('menu.heading')}
           </h2>
           <p className="section-subtitle">

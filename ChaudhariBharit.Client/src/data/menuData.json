@@ -50,7 +50,9 @@
         "en": "Bharit Bhakri Thali (Unlimited)"
       },
       "price": 150,
-      "image": "/images/menu/bharit-bhakri-thali.jpg?v=2",
+      "image": "/images/menu/bharit-bhakri-thali.webp?v=2",
+      "width": 1024,
+      "height": 920,
       "isSpecial": true,
       "badge": {
         "mr": "अनलिमिटेड",
@@ -69,7 +71,9 @@
         "en": "Bharit Puri Thali (Unlimited)"
       },
       "price": 170,
-      "image": "/images/menu/bharit-puri-thali.jpg?v=2",
+      "image": "/images/menu/bharit-puri-thali.webp?v=2",
+      "width": 786,
+      "height": 1024,
       "isSpecial": true,
       "badge": {
         "mr": "अनलिमिटेड",
@@ -88,7 +92,9 @@
         "en": "Bharit"
       },
       "price": 65,
-      "image": "/images/menu/bharit-1kg.jpg?v=3",
+      "image": "/images/menu/bharit-1kg.webp?v=3",
+      "width": 400,
+      "height": 400,
       "description": {
         "mr": "घरगुती चवीचे ताज्या चुलीवर भाजलेले अस्सल खान्देशी भरीत",
         "en": "Authentic woodfire-roasted Khandeshi bharit packed fresh"
@@ -128,7 +134,9 @@
         "en": "Buttermilk Kadhi 500ML"
       },
       "price": 40,
-      "image": "/images/menu/buttermilk-kadhi-500ml.jpg?v=2",
+      "image": "/images/menu/buttermilk-kadhi-500ml.webp?v=2",
+      "width": 1024,
+      "height": 1024,
       "badge": {
         "mr": "५०० मिली",
         "en": "500 ML"
@@ -146,7 +154,9 @@
         "en": "Kokum Kadhi 500ML"
       },
       "price": 40,
-      "image": "/images/menu/kokum-kadhi-500ml.jpg?v=2",
+      "image": "/images/menu/kokum-kadhi-500ml.webp?v=2",
+      "width": 1024,
+      "height": 768,
       "badge": {
         "mr": "५०० मिली",
         "en": "500 ML"
@@ -164,7 +174,9 @@
         "en": "Shev Bhaji Plate"
       },
       "price": 90,
-      "image": "/images/menu/shev-bhaji.jpg?v=2",
+      "image": "/images/menu/shev-bhaji.webp?v=2",
+      "width": 300,
+      "height": 300,
       "badge": {
         "mr": "स्पेशल प्लेट",
         "en": "Special Plate"
@@ -182,7 +194,9 @@
         "en": "Rice Plate"
       },
       "price": 90,
-      "image": "/images/menu/rice-plate.jpg",
+      "image": "/images/menu/rice-plate.webp",
+      "width": 1200,
+      "height": 896,
       "badge": {
         "mr": "१ प्लेट",
         "en": "1 Plate"
@@ -200,7 +214,9 @@
         "en": "Kokum Kadhi (Bowl)"
       },
       "price": 10,
-      "image": "/images/menu/kokum-kadhi-bowl.jpg?v=2",
+      "image": "/images/menu/kokum-kadhi-bowl.webp?v=2",
+      "width": 1024,
+      "height": 768,
       "badge": {
         "mr": "१ वाटी",
         "en": "1 Bowl"
@@ -218,7 +234,9 @@
         "en": "Buttermilk Kadhi (Bowl)"
       },
       "price": 10,
-      "image": "/images/menu/buttermilk-kadhi-bowl.jpg?v=2",
+      "image": "/images/menu/buttermilk-kadhi-bowl.webp?v=2",
+      "width": 1024,
+      "height": 1024,
       "badge": {
         "mr": "१ वाटी",
         "en": "1 Bowl"
@@ -236,7 +254,9 @@
         "en": "Kalnyachi Puri"
       },
       "price": 12,
-      "image": "/images/menu/kalnyachi-puri.jpg?v=3",
+      "image": "/images/menu/kalnyachi-puri.webp?v=3",
+      "width": 464,
+      "height": 400,
       "badge": {
         "mr": "१ नग",
         "en": "1 Pc"
@@ -254,7 +274,9 @@
         "en": "Kalnyachi Bhakri"
       },
       "price": 25,
-      "image": "/images/menu/kalnyachi-bhakri.jpg?v=3",
+      "image": "/images/menu/kalnyachi-bhakri.webp?v=3",
+      "width": 554,
+      "height": 554,
       "badge": {
         "mr": "१ नग",
         "en": "1 Pc"
@@ -272,7 +294,9 @@
         "en": "Poli (Chapati)"
       },
       "price": 15,
-      "image": "/images/menu/poli-chapati.jpg?v=3",
+      "image": "/images/menu/poli-chapati.webp?v=3",
+      "width": 800,
+      "height": 800,
       "badge": {
         "mr": "१ नग",
         "en": "1 Pc"
@@ -290,7 +314,9 @@
         "en": "Sadhi Puri (Plain Puri)"
       },
       "price": 10,
-      "image": "/images/menu/sadhi-puri.jpg?v=4",
+      "image": "/images/menu/sadhi-puri.webp?v=4",
+      "width": 661,
+      "height": 360,
       "badge": {
         "mr": "१ नग",
         "en": "1 Pc"

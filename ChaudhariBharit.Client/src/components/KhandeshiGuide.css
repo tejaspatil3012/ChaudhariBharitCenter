@@ -1,0 +1,120 @@
+.khandeshi-guide-section {
+  padding: var(--space-3xl) 0;
+  background-color: var(--color-bg);
+  border-top: 1px solid var(--color-border-light);
+}
+
+.khandeshi-guide-section.is-standalone {
+  padding-top: var(--space-2xl);
+}
+
+.guide-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-lg);
+  margin-bottom: var(--space-xl);
+}
+
+.guide-info-card {
+  background-color: var(--color-card-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-xl);
+  box-shadow: var(--shadow-sm);
+}
+
+.guide-card-title {
+  font-size: var(--fs-xl);
+  color: var(--color-primary);
+  margin-bottom: var(--space-sm);
+}
+
+.guide-card-text {
+  color: var(--color-text);
+  font-size: var(--fs-base);
+  line-height: 1.75;
+  margin-bottom: 0;
+}
+
+.guide-table-card {
+  background-color: var(--color-card-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-xl);
+  box-shadow: var(--shadow-sm);
+}
+
+.guide-table-header {
+  margin-bottom: var(--space-md);
+}
+
+.guide-table-title {
+  font-size: var(--fs-xl);
+  color: var(--color-primary);
+  margin-bottom: 6px;
+}
+
+.guide-table-subtitle {
+  color: var(--color-text-muted);
+  font-size: var(--fs-sm);
+  margin-bottom: 0;
+}
+
+.guide-table-responsive {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--color-border-light);
+  border-radius: var(--radius-md);
+}
+
+.guide-comparison-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: var(--fs-sm);
+}
+
+.guide-comparison-table th,
+.guide-comparison-table td {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--color-border-light);
+  vertical-align: top;
+}
+
+.guide-comparison-table thead th {
+  background-color: var(--color-primary);
+  color: var(--color-text-inverse);
+  font-weight: var(--fw-bold);
+  white-space: nowrap;
+}
+
+.guide-comparison-table tbody th {
+  background-color: var(--color-bg-alt);
+  color: var(--color-primary);
+  font-weight: var(--fw-semibold);
+}
+
+.guide-comparison-table tbody tr:last-child th,
+.guide-comparison-table tbody tr:last-child td {
+  border-bottom: none;
+  font-weight: var(--fw-bold);
+  color: var(--color-primary);
+}
+
+.guide-actions-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: var(--space-lg);
+}
+
+@media (max-width: 860px) {
+  .guide-cards-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .guide-info-card,
+  .guide-table-card {
+    padding: var(--space-lg);
+  }
+}

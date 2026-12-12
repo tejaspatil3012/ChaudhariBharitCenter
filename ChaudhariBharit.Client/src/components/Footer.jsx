@@ -1,10 +1,13 @@
 import React from 'react';
 import { useLanguage } from '../data/LanguageContext';
+import { useRouter } from '../data/RouterContext';
+import { LAST_MODIFIED_DATE } from '../data/siteConfig';
 import './Footer.css';
 
 const Footer = () => {
   const { t, isMarathi } = useLanguage();
-  const currentYear = new Date().getFullYear();
+  const { navigate } = useRouter();
+  const currentYear = 2026;
 
   const phone1 = '9403576310';
   const phone2 = '9545331352';
@@ -14,24 +17,20 @@ const Footer = () => {
   const instagramUrl = 'https://www.instagram.com/chaudhari_bharit_center?mdxt=a3kzN3NtZ2l5anFj';
 
   const navLinks = [
-    { id: 'home', label: t('footer.links.home') },
-    { id: 'about', label: t('footer.links.about') },
-    { id: 'menu', label: t('footer.links.menu') },
-    { id: 'gallery', label: t('footer.links.gallery') },
-    { id: 'feedback', label: t('footer.links.feedback') },
-    { id: 'contact', label: t('footer.links.contact') }
+    { path: '/', label: t('footer.links.home') },
+    { path: '/about', label: t('footer.links.about') },
+    { path: '/menu', label: t('footer.links.menu') },
+    { path: '/khandeshi-bharit', label: isMarathi ? 'खान्देशी भरीत माहिती' : 'Khandeshi Bharit Guide' },
+    { path: '/gallery', label: t('footer.links.gallery') },
+    { path: '/reviews', label: t('footer.links.feedback') },
+    { path: '/faq', label: isMarathi ? 'नेहमीचे प्रश्न (FAQ)' : 'FAQ' },
+    { path: '/contact', label: t('footer.links.contact') },
+    { path: '/privacy-policy', label: isMarathi ? 'गोपनीयता धोरण' : 'Privacy Policy' }
   ];
 
-  const handleScrollTo = (e, sectionId) => {
+  const handleRouteClick = (e, path) => {
     e.preventDefault();
-    const element = document.getElementById(sectionId);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-      // Update hash in URL cleanly
-      window.history.pushState(null, '', `#${sectionId}`);
-    } else {
-      window.location.hash = `#${sectionId}`;
-    }
+    navigate(path);
   };
 
   const specialities = [
@@ -66,13 +65,13 @@ const Footer = () => {
 
             {/* Column 2 – Quick Links */}
             <div className="footer-col">
-              <h4 className="footer-col-title">{t('footer.quickLinks')}</h4>
+              <h3 className="footer-col-title">{t('footer.quickLinks')}</h3>
               <ul className="footer-links-list">
                 {navLinks.map((link) => (
-                  <li key={link.id} className="footer-link-item">
+                  <li key={link.path} className="footer-link-item">
                     <a
-                      href={`#${link.id}`}
-                      onClick={(e) => handleScrollTo(e, link.id)}
+                      href={link.path}
+                      onClick={(e) => handleRouteClick(e, link.path)}
                     >
                       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                         <polyline points="9 18 15 12 9 6"></polyline>
@@ -86,7 +85,7 @@ const Footer = () => {
 
             {/* Column 3 – Contact Information */}
             <div className="footer-col">
-              <h4 className="footer-col-title">{t('footer.contactInfo')}</h4>
+              <h3 className="footer-col-title">{t('footer.contactInfo')}</h3>
               <div className="footer-contact-list">
                 {/* Phone Numbers */}
                 <div className="footer-contact-item">
@@ -158,7 +157,7 @@ const Footer = () => {
 
             {/* Column 4 – Our Speciality */}
             <div className="footer-col">
-              <h4 className="footer-col-title">{t('footer.specialityTitle')}</h4>
+              <h3 className="footer-col-title">{t('footer.specialityTitle')}</h3>
               <ul className="footer-speciality-list">
                 {specialities.map((item, idx) => (
                   <li key={idx} className="footer-speciality-item">
@@ -178,7 +177,11 @@ const Footer = () => {
       <div className="footer-bottom">
         <div className="container footer-bottom-container">
           <p className="footer-copyright">
-            © {currentYear} {isMarathi ? 'चौधरी भरीत सेंटर' : 'Chaudhari Bharit Center'}. {t('footer.copyright')}
+            © {currentYear} {isMarathi ? 'चौधरी भरीत सेंटर' : 'Chaudhari Bharit Center'}. {t('footer.copyright')}{' '}
+            <span className="footer-updated-date">
+              ({isMarathi ? 'अद्यतन:' : 'Updated:'}{' '}
+              <time dateTime={LAST_MODIFIED_DATE}>{LAST_MODIFIED_DATE}</time>)
+            </span>
           </p>
           <p className="footer-crafted-line">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">

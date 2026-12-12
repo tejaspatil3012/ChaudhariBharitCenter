@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { useLanguage } from '../data/LanguageContext';
+import { useRouter } from '../data/RouterContext';
 import LanguageSwitcher from './LanguageSwitcher';
 import './Navbar.css';
 
@@ -10,17 +11,19 @@ import './Navbar.css';
  */
 export const Navbar = () => {
   const { t, language, isMarathi } = useLanguage();
+  const { currentPath, navigate } = useRouter();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
 
   // Navigation Links configuration
   const navLinks = [
-    { id: 'home', label: t('navbar.home') },
-    { id: 'about', label: t('navbar.about') },
-    { id: 'menu', label: t('navbar.menu') },
-    { id: 'gallery', label: t('navbar.gallery') },
-    { id: 'feedback', label: t('navbar.feedback') },
-    { id: 'contact', label: t('navbar.contact') },
+    { id: 'home', path: '/', label: t('navbar.home') },
+    { id: 'about', path: '/about', label: t('navbar.about') },
+    { id: 'menu', path: '/menu', label: t('navbar.menu') },
+    { id: 'gallery', path: '/gallery', label: t('navbar.gallery') },
+    { id: 'feedback', path: '/reviews', label: t('navbar.feedback') },
+    { id: 'faq', path: '/faq', label: isMarathi ? 'प्रश्नोत्तरे' : 'FAQ' },
+    { id: 'contact', path: '/contact', label: t('navbar.contact') },
   ];
 
   // Handle subtle navbar shadow on window scroll
@@ -70,27 +73,29 @@ export const Navbar = () => {
     return () => window.removeEventListener('resize', handleResize);
   }, [isMobileMenuOpen]);
 
-  // Smooth scroll handler for anchor links
-  const handleNavClick = useCallback((e, sectionId) => {
+  // Smooth scroll on home page or clean route navigation from inner pages
+  const handleNavClick = useCallback((e, link) => {
     e.preventDefault();
     setIsMobileMenuOpen(false);
 
-    const targetElement = document.getElementById(sectionId);
-    if (targetElement) {
-      targetElement.scrollIntoView({ behavior: 'smooth' });
-    } else {
-      // If target section is not in DOM yet, update URL hash smoothly
-      window.location.hash = `#${sectionId}`;
+    if (currentPath === '/') {
+      const targetElement = document.getElementById(link.id);
+      if (targetElement) {
+        targetElement.scrollIntoView({ behavior: 'smooth' });
+        return;
+      }
     }
-  }, []);
+
+    navigate(link.path);
+  }, [currentPath, navigate]);
 
   return (
     <header className={`navbar-header ${isScrolled ? 'scrolled' : ''}`}>
       <div className="container navbar-container">
         {/* Left Side: Traditional Restaurant Branding */}
         <a
-          href="#home"
-          onClick={(e) => handleNavClick(e, 'home')}
+          href="/"
+          onClick={(e) => handleNavClick(e, { id: 'home', path: '/' })}
           className="navbar-brand"
           aria-label={isMarathi ? 'चौधरी भरीत सेंटर - मुख्यपृष्ठ' : 'Chaudhari Bharit Center - Home'}
         >
@@ -126,9 +131,9 @@ export const Navbar = () => {
             {navLinks.map((link) => (
               <li key={link.id}>
                 <a
-                  href={`#${link.id}`}
-                  onClick={(e) => handleNavClick(e, link.id)}
-                  className="nav-link"
+                  href={currentPath === '/' ? `#${link.id}` : link.path}
+                  onClick={(e) => handleNavClick(e, link)}
+                  className={`nav-link ${currentPath === link.path && currentPath !== '/' ? 'active' : ''}`}
                 >
                   {link.label}
                 </a>
@@ -144,8 +149,8 @@ export const Navbar = () => {
 
           {/* Prominent Contact Us Button */}
           <a
-            href="#contact"
-            onClick={(e) => handleNavClick(e, 'contact')}
+            href={currentPath === '/' ? '#contact' : '/contact'}
+            onClick={(e) => handleNavClick(e, { id: 'contact', path: '/contact' })}
             className="navbar-contact-btn"
             aria-label={t('navbar.contactBtn')}
           >
@@ -196,8 +201,8 @@ export const Navbar = () => {
           {navLinks.map((link) => (
             <li key={link.id}>
               <a
-                href={`#${link.id}`}
-                onClick={(e) => handleNavClick(e, link.id)}
+                href={currentPath === '/' ? `#${link.id}` : link.path}
+                onClick={(e) => handleNavClick(e, link)}
                 className="mobile-nav-link"
               >
                 <span>{link.label}</span>
@@ -227,8 +232,8 @@ export const Navbar = () => {
           </div>
 
           <a
-            href="#contact"
-            onClick={(e) => handleNavClick(e, 'contact')}
+            href={currentPath === '/' ? '#contact' : '/contact'}
+            onClick={(e) => handleNavClick(e, { id: 'contact', path: '/contact' })}
             className="mobile-contact-btn"
           >
             <svg

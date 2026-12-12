@@ -31,7 +31,7 @@ const Contact = () => {
             </svg>
             {t('contact.badge')}
           </span>
-          <h2 className="contact-heading">{t('contact.heading')}</h2>
+          <h2 id="contact-heading" className="contact-heading">{t('contact.heading')}</h2>
           <p className="contact-subtitle">{t('contact.subtitle')}</p>
           <div className="contact-divider" aria-hidden="true"></div>
         </div>

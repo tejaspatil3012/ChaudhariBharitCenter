@@ -54,6 +54,35 @@ body {
   text-rendering: optimizeLegibility;
 }
 
+/* Skip to Content Accessibility Link */
+.skip-to-content {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 9999;
+  padding: 12px 20px;
+  background-color: var(--color-primary);
+  color: var(--color-text-inverse);
+  font-weight: var(--fw-bold);
+  border-radius: 0 0 var(--radius-sm) 0;
+  box-shadow: var(--shadow-md);
+}
+
+.skip-to-content:focus {
+  left: 12px;
+  top: 12px;
+  outline: 3px solid var(--color-secondary);
+  outline-offset: 2px;
+}
+
+.section-cross-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: var(--space-xl);
+}
+
 img,
 svg {
   display: block;

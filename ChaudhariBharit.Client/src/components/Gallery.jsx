@@ -23,7 +23,9 @@ export const Gallery = () => {
     {
       id: 'p1',
       type: 'photo',
-      image: '/images/gallery/gallery-restaurant-board.jpg',
+      image: '/images/gallery/gallery-restaurant-board.webp',
+      width: 1024,
+      height: 585,
       title: t('gallery.item9Title'),
       description: t('gallery.item9Desc'),
       isProminent: true,
@@ -32,7 +34,9 @@ export const Gallery = () => {
     {
       id: 'p2',
       type: 'photo',
-      image: '/images/gallery/gallery-restaurant-counter.jpg?v=2',
+      image: '/images/gallery/gallery-restaurant-counter.webp?v=2',
+      width: 1024,
+      height: 705,
       title: '',
       description: t('gallery.item10Desc'),
       isProminent: false,
@@ -41,7 +45,9 @@ export const Gallery = () => {
     {
       id: 'p3',
       type: 'photo',
-      image: '/images/gallery/gallery-official-menu-card.jpg',
+      image: '/images/gallery/gallery-official-menu-card.webp',
+      width: 722,
+      height: 1024,
       title: t('gallery.item11Title'),
       description: t('gallery.item11Desc'),
       isProminent: false,
@@ -51,7 +57,9 @@ export const Gallery = () => {
       id: 'v1',
       type: 'video',
       videoSrc: '/videos/video-khandeshi-bharit-making.mp4',
-      poster: '/images/gallery/poster-khandeshi-bharit-making.jpg?v=2',
+      poster: '/images/gallery/poster-khandeshi-bharit-making.webp?v=2',
+      width: 496,
+      height: 618,
       title: t('gallery.video1Title'),
       description: t('gallery.video1Desc'),
       duration: '0:21',
@@ -61,7 +69,9 @@ export const Gallery = () => {
       id: 'v2',
       type: 'video',
       videoSrc: '/videos/video-traditional-cooking-dining.mp4',
-      poster: '/images/gallery/poster-traditional-cooking-dining.jpg?v=2',
+      poster: '/images/gallery/poster-traditional-cooking-dining.webp?v=2',
+      width: 500,
+      height: 628,
       title: t('gallery.video2Title'),
       description: t('gallery.video2Desc'),
       duration: '0:42',
@@ -71,7 +81,9 @@ export const Gallery = () => {
       id: 'v3',
       type: 'video',
       videoSrc: '/videos/video-woodfire-brinjal-roasting.mp4',
-      poster: '/images/gallery/poster-woodfire-brinjal-roasting.jpg',
+      poster: '/images/gallery/poster-woodfire-brinjal-roasting.webp',
+      width: 540,
+      height: 960,
       title: t('gallery.video3Title'),
       description: t('gallery.video3Desc'),
       duration: '0:51',
@@ -189,7 +201,7 @@ export const Gallery = () => {
           <span className="section-badge">
             {t('gallery.badge')}
           </span>
-          <h2 className="section-title">
+          <h2 id="gallery-heading" className="section-title">
             {t('gallery.heading')}
           </h2>
           <p className="section-subtitle">
@@ -291,9 +303,12 @@ export const Gallery = () => {
                   {/* Image / Video Poster */}
                   <img
                     src={isVideo ? item.poster : item.image}
-                    alt={item.description || item.title}
+                    alt={`${item.title || item.description} - ${isMarathi ? 'चौधरी भरीत सेंटर, किनगाव' : 'Chaudhari Bharit Center, Kingaon'}`}
+                    width={item.width || 800}
+                    height={item.height || 600}
                     className="gallery-img"
                     loading="lazy"
+                    decoding="async"
                   />
 
                   {/* Center Play Button for Videos */}
@@ -495,7 +510,9 @@ export const Gallery = () => {
             <div className="lightbox-img-wrapper">
               <img
                 src={currentPhoto.image}
-                alt={currentPhoto.title || currentPhoto.description}
+                alt={`${currentPhoto.title || currentPhoto.description} - ${isMarathi ? 'चौधरी भरीत सेंटर, किनगाव' : 'Chaudhari Bharit Center, Kingaon'}`}
+                width={currentPhoto.width || 1024}
+                height={currentPhoto.height || 768}
                 className="lightbox-full-img"
               />
             </div>

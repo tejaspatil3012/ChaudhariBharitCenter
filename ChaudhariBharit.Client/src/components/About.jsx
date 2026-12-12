@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { useLanguage } from '../data/LanguageContext';
+import { useRouter } from '../data/RouterContext';
 import './About.css';
 
 /**
@@ -9,6 +10,7 @@ import './About.css';
  */
 export const About = () => {
   const { t, isMarathi } = useLanguage();
+  const { navigate } = useRouter();
   const [imgError, setImgError] = useState(false);
 
   // 4 Core Highlight points with dedicated traditional iconography
@@ -73,7 +75,7 @@ export const About = () => {
               <span className="about-badge">
                 {t('about.subheading')}
               </span>
-              <h2 className="about-heading">
+              <h2 id="about-heading" className="about-heading">
                 {t('about.heading')}
               </h2>
               <span className="about-subheading">
@@ -83,6 +85,22 @@ export const About = () => {
 
             <p className="about-paragraph">
               {t('about.paragraph1')}
+            </p>
+
+            <p className="about-paragraph">
+              {isMarathi
+                ? 'खान्देशी भरीत (Khandeshi Bharit, Kingaon – Yawal) म्हणजे धगधगत्या चुलीवर भाजलेल्या ताज्या वांग्यांमध्ये हिरवी मिरची, लसूण, पातीचा कांदा आणि भाजलेल्या शेंगदाण्यांची घरगुती फोडणी देऊन तयार केलेला पारंपरिक पदार्थ.'
+                : 'Khandeshi Bharit at our Kingaon (Taluka Yawal) kitchen is prepared by roasting fresh eggplants directly over live woodfire coals and tempering the smoky mash with green chillies, garlic, spring onions, and roasted peanuts.'}{' '}
+              <a
+                href="/khandeshi-bharit"
+                onClick={(e) => {
+                  e.preventDefault();
+                  navigate('/khandeshi-bharit');
+                }}
+                style={{ color: 'var(--color-accent)', fontWeight: 600, textDecoration: 'underline' }}
+              >
+                {isMarathi ? 'खान्देशी भरीत व थालीबद्दल अधिक वाचा →' : 'Read full Khandeshi Bharit guide →'}
+              </a>
             </p>
 
             <p className="about-paragraph-invite">
@@ -116,11 +134,14 @@ export const About = () => {
               <div className="about-image-wrapper">
                 {!imgError ? (
                   <img
-                    src="/images/menu/bharit-puri-thali.jpg?v=2"
-                    alt={t('about.imageAlt')}
+                    src="/images/menu/bharit-puri-thali.webp?v=2"
+                    alt={isMarathi ? 'चौधरी भरीत सेंटर, किनगाव येथील पारंपरिक चुलीवरील भरीत आणि पुरी थाली' : 'Bharit Puri Thali served at Chaudhari Bharit Center, Kingaon, Maharashtra'}
+                    width={786}
+                    height={1024}
                     className="about-food-img"
                     onError={() => setImgError(true)}
                     loading="lazy"
+                    decoding="async"
                   />
                 ) : (
                   /* Tasteful traditional UI placeholder awaiting user-supplied original photo */

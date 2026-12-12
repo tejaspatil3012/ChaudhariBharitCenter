@@ -42,7 +42,7 @@ export const Hero = () => {
             </div>
 
             {/* Restaurant Brand Name */}
-            <h1 className="hero-brand-name">
+            <h1 id="hero-heading" className="hero-brand-name">
               {isMarathi ? 'चौधरी भरीत सेंटर' : 'CHAUDHARI BHARIT CENTER'}
             </h1>
 
@@ -57,7 +57,7 @@ export const Hero = () => {
             </p>
 
             {/* Experience / Description */}
-            <p className="hero-description">
+            <p id="hero-description" className="hero-description">
               {t('hero.experienceText')}
             </p>
 
@@ -218,11 +218,15 @@ export const Hero = () => {
               <div className="photo-image-container">
                 {!primaryImgError ? (
                   <img
-                    src="/images/bharit.jpg?v=2"
-                    alt={t('hero.primaryImageAlt')}
+                    src="/images/bharit.webp?v=2"
+                    alt={isMarathi ? 'चौधरी भरीत सेंटर, किनगाव येथे चुलीवर भाजलेले अस्सल खान्देशी वांग्याचे भरीत' : 'Traditional woodfire-roasted Khandeshi Baingan Bharit at Chaudhari Bharit Center, Kingaon'}
+                    width={1024}
+                    height={768}
                     className="hero-food-img"
                     onError={() => setPrimaryImgError(true)}
                     loading="eager"
+                    fetchpriority="high"
+                    decoding="async"
                   />
                 ) : (
                   /* Tasteful fallback placeholder awaiting user-provided original photo */
@@ -267,10 +271,13 @@ export const Hero = () => {
               <div className="secondary-thumbnail">
                 {!secondaryImgError ? (
                   <img
-                    src="/images/bharit-puri.jpg"
-                    alt={t('hero.secondaryImageAlt')}
+                    src="/images/bharit-puri.webp"
+                    alt={isMarathi ? 'गरमागरम खान्देशी भरीत आणि खुसखुशीत पुरी थाली - चौधरी भरीत सेंटर' : 'Hot Khandeshi Bharit and Crispy Puri Thali at Chaudhari Bharit Center, Kingaon'}
+                    width={1200}
+                    height={896}
                     onError={() => setSecondaryImgError(true)}
                     loading="lazy"
+                    decoding="async"
                   />
                 ) : (
                   <svg

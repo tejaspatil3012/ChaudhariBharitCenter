@@ -81,7 +81,7 @@ export const WhyChooseUs = () => {
           <span className="section-badge">
             {t('whyChooseUs.badge')}
           </span>
-          <h2 className="section-title">
+          <h2 id="why-choose-us-heading" className="section-title">
             {t('whyChooseUs.heading')}
           </h2>
           <p className="section-subtitle">

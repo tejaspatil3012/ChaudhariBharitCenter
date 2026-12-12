@@ -1,0 +1,119 @@
+.faq-section {
+  padding: var(--space-3xl) 0;
+  background-color: var(--color-bg-alt);
+  border-top: 1px solid var(--color-border-light);
+}
+
+.faq-section.is-standalone {
+  padding-top: var(--space-2xl);
+}
+
+.faq-accordion-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.faq-accordion-item {
+  background-color: var(--color-card-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-xs);
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+  overflow: hidden;
+}
+
+.faq-accordion-item:hover,
+.faq-accordion-item.is-open {
+  border-color: var(--color-accent);
+  box-shadow: var(--shadow-sm);
+}
+
+.faq-question-term {
+  margin: 0;
+}
+
+.faq-accordion-trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 20px;
+  background: transparent;
+  border: none;
+  text-align: left;
+  cursor: pointer;
+  color: var(--color-primary);
+}
+
+.faq-accordion-trigger:focus-visible {
+  outline: 2px solid var(--color-secondary);
+  outline-offset: -2px;
+}
+
+.faq-question {
+  font-size: var(--fs-md);
+  color: var(--color-primary);
+  font-weight: var(--fw-bold);
+  line-height: 1.45;
+  margin: 0;
+}
+
+.faq-chevron {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+  border-radius: var(--radius-full);
+  background-color: var(--color-bg-alt);
+  color: var(--color-primary);
+  transition: transform var(--transition-normal), background-color var(--transition-fast);
+}
+
+.faq-accordion-item.is-open .faq-chevron {
+  transform: rotate(180deg);
+  background-color: var(--color-primary);
+  color: var(--color-text-inverse);
+}
+
+.faq-accordion-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.25s ease;
+  margin: 0;
+}
+
+.faq-accordion-panel.is-open {
+  grid-template-rows: 1fr;
+}
+
+.faq-accordion-inner {
+  overflow: hidden;
+}
+
+.faq-answer {
+  padding: 0 20px 18px 20px;
+  font-size: var(--fs-sm);
+  color: var(--color-text);
+  line-height: 1.75;
+  margin: 0;
+  border-top: 1px solid var(--color-border-light);
+  padding-top: 14px;
+}
+
+@media (max-width: 600px) {
+  .faq-accordion-trigger {
+    padding: 15px 16px;
+  }
+
+  .faq-question {
+    font-size: var(--fs-base);
+  }
+
+  .faq-answer {
+    padding: 12px 16px 16px 16px;
+  }
+}
