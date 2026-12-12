@@ -1,7 +1,7 @@
 import React from 'react';
 import { useLanguage } from '../data/LanguageContext';
 import { useRouter } from '../data/RouterContext';
-import { LAST_MODIFIED_DATE } from '../data/siteConfig';
+import { BUSINESS_INFO, LAST_MODIFIED_DATE } from '../data/siteConfig';
 import './Footer.css';
 
 const Footer = () => {
@@ -12,9 +12,8 @@ const Footer = () => {
   const phone1 = '9403576310';
   const phone2 = '9545331352';
 
-  const mapQuery = encodeURIComponent('Radhakrishna Traders Yawal Chopda Road Kingaon Yawal Jalgaon');
-  const googleMapsUrl = `https://www.google.com/maps/search/?api=1&query=${mapQuery}`;
-  const instagramUrl = 'https://www.instagram.com/chaudhari_bharit_center?mdxt=a3kzN3NtZ2l5anFj';
+  const googleMapsUrl = BUSINESS_INFO.googleMapsUrl;
+  const instagramUrl = BUSINESS_INFO.instagramLinkUrl;
 
   const navLinks = [
     { path: '/', label: t('footer.links.home') },

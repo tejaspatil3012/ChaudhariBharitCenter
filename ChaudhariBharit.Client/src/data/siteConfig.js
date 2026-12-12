@@ -12,7 +12,13 @@ export const BUSINESS_INFO = {
   instagramProfileUrl: 'https://www.instagram.com/chaudhari_bharit_center',
   instagramLinkUrl: 'https://www.instagram.com/chaudhari_bharit_center?mdxt=a3kzN3NtZ2l5anFj',
   googleMapsUrl:
-    'https://www.google.com/maps/search/?api=1&query=Radhakrishna+Traders+Yawal+Chopda+Road+Kingaon+Yawal+Jalgaon',
+    'https://www.google.com/maps/place/Chaudhari+bharit+center/@21.2080841,75.5762519,17z/data=!3m1!4b1!4m6!4m5!1s0x3bd903005866f0f7:0x8b03bd3e0b826e65!8m2!3d21.2080841!4d75.5762519!16s%2Fg%2F11yylmwbnt',
+  googleMapsEmbedUrl:
+    'https://maps.google.com/maps?cid=10017058070380834405&z=17&ie=UTF8&iwloc=&output=embed',
+  geo: {
+    latitude: 21.2080841,
+    longitude: 75.5762519
+  },
   address: {
     streetAddress: 'Opposite Radhakrishna Traders, Yawal Chopda Road',
     addressLocality: 'Kingaon',
@@ -311,6 +317,12 @@ export const buildJsonLdGraph = (rawPath = '/', language = 'mr') => {
         '@type': 'PostalAddress',
         ...BUSINESS_INFO.address
       },
+      geo: {
+        '@type': 'GeoCoordinates',
+        latitude: BUSINESS_INFO.geo.latitude,
+        longitude: BUSINESS_INFO.geo.longitude
+      },
+      hasMap: BUSINESS_INFO.googleMapsUrl,
       openingHoursSpecification: [
         {
           '@type': 'OpeningHoursSpecification',

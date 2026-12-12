@@ -1,5 +1,6 @@
 import React from 'react';
 import { useLanguage } from '../data/LanguageContext';
+import { BUSINESS_INFO } from '../data/siteConfig';
 import './Contact.css';
 
 const Contact = () => {
@@ -8,16 +9,15 @@ const Contact = () => {
   const phone1 = '9403576310';
   const phone2 = '9545331352';
 
-  const mapQuery = encodeURIComponent('Radhakrishna Traders Yawal Chopda Road Kingaon Yawal Jalgaon');
-  const googleMapsUrl = `https://www.google.com/maps/search/?api=1&query=${mapQuery}`;
-  const googleMapsEmbedUrl = `https://maps.google.com/maps?q=${mapQuery}&t=&z=15&ie=UTF8&iwloc=&output=embed`;
+  const googleMapsUrl = BUSINESS_INFO.googleMapsUrl;
+  const googleMapsEmbedUrl = BUSINESS_INFO.googleMapsEmbedUrl;
 
   const whatsappText = encodeURIComponent(
     isMarathi
       ? 'नमस्कार, मला चौधरी भरीत सेंटर बद्दल माहिती हवी आहे.'
       : 'Hello, I would like to inquire about Chaudhari Bharit Center.'
   );
-  const whatsappUrl = `https://wa.me/91${phone1}?text=${whatsappText}`;
+  const whatsappUrl = `https://wa.me/91${phone2}?text=${whatsappText}`;
   const instagramUrl = 'https://www.instagram.com/chaudhari_bharit_center?mdxt=a3kzN3NtZ2l5anFj';
 
   return (
