@@ -130,41 +130,69 @@
       "id": 6,
       "category": "byWeight",
       "name": {
-        "mr": "ताकाची कढी 500ML",
-        "en": "Buttermilk Kadhi 500ML"
+        "mr": "ताकाची कढी",
+        "en": "Buttermilk Kadhi"
       },
-      "price": 40,
+      "price": 10,
       "image": "/images/menu/buttermilk-kadhi-500ml.webp?v=2",
       "width": 1024,
       "height": 1024,
-      "badge": {
-        "mr": "५०० मिली",
-        "en": "500 ML"
-      },
       "description": {
-        "mr": "गावरान ताकाची खमंग कढी (५०० मिली पार्सल)",
-        "en": "Traditional spiced buttermilk kadhi (500ml parcel)"
-      }
+        "mr": "गावरान ताकाची खमंग आणि घरगुती चवीची कढी",
+        "en": "Traditional homemade spiced buttermilk kadhi"
+      },
+      "variants": [
+        {
+          "id": "bowl",
+          "label": {
+            "mr": "१ वाटी",
+            "en": "1 Bowl"
+          },
+          "price": 10
+        },
+        {
+          "id": "500ml",
+          "label": {
+            "mr": "५०० मिली",
+            "en": "500 ML"
+          },
+          "price": 40
+        }
+      ]
     },
     {
       "id": 7,
       "category": "byWeight",
       "name": {
-        "mr": "कोकम कढी 500ML",
-        "en": "Kokum Kadhi 500ML"
+        "mr": "कोकम कढी",
+        "en": "Kokum Kadhi"
       },
-      "price": 40,
+      "price": 10,
       "image": "/images/menu/kokum-kadhi-500ml.webp?v=2",
       "width": 1024,
       "height": 768,
-      "badge": {
-        "mr": "५०० मिली",
-        "en": "500 ML"
-      },
       "description": {
-        "mr": "पाचक, चवदार आणि आंबट-गोड कोकम कढी (५०० मिली पार्सल)",
-        "en": "Digestive, savory, tangy-sweet kokum kadhi (500ml parcel)"
-      }
+        "mr": "पाचक, ताजी आणि आंबट-गोड कोकम कढी",
+        "en": "Refreshing, digestive tangy-sweet kokum kadhi"
+      },
+      "variants": [
+        {
+          "id": "bowl",
+          "label": {
+            "mr": "१ वाटी",
+            "en": "1 Bowl"
+          },
+          "price": 10
+        },
+        {
+          "id": "500ml",
+          "label": {
+            "mr": "५०० मिली",
+            "en": "500 ML"
+          },
+          "price": 40
+        }
+      ]
     },
     {
       "id": 8,
@@ -204,46 +232,6 @@
       "description": {
         "mr": "गरमागरम सुवासिक वाफाळलेला भात प्लेट",
         "en": "Steamed aromatic hot rice plate"
-      }
-    },
-    {
-      "id": 10,
-      "category": "otherItems",
-      "name": {
-        "mr": "कोकम कढी (वाटी)",
-        "en": "Kokum Kadhi (Bowl)"
-      },
-      "price": 10,
-      "image": "/images/menu/kokum-kadhi-bowl.webp?v=2",
-      "width": 1024,
-      "height": 768,
-      "badge": {
-        "mr": "१ वाटी",
-        "en": "1 Bowl"
-      },
-      "description": {
-        "mr": "ताजी चवदार कोकम कढी (१ वाटी)",
-        "en": "Fresh tangy kokum kadhi (1 bowl)"
-      }
-    },
-    {
-      "id": 11,
-      "category": "otherItems",
-      "name": {
-        "mr": "ताकाची कढी (वाटी)",
-        "en": "Buttermilk Kadhi (Bowl)"
-      },
-      "price": 10,
-      "image": "/images/menu/buttermilk-kadhi-bowl.webp?v=2",
-      "width": 1024,
-      "height": 1024,
-      "badge": {
-        "mr": "१ वाटी",
-        "en": "1 Bowl"
-      },
-      "description": {
-        "mr": "घरगुती चवीची ताकाची कढी (१ वाटी)",
-        "en": "Homemade spiced buttermilk kadhi (1 bowl)"
       }
     },
     {
